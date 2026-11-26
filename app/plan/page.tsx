@@ -38,7 +38,7 @@ export default function Plan() {
 
       <div className="grid g2">
         <div className="card">
-          <h2>Where the stretch comes from (bets in rank order, sequential)</h2>
+          <h2>Where the stretch comes from (bets applied in sequence)</h2>
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={steps} layout="vertical" margin={{ left: 10, right: 30 }}>
               <CartesianGrid stroke="#e7e7e7" horizontal={false} />

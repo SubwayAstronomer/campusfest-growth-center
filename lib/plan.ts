@@ -56,7 +56,7 @@ async function visitsPerVisitor(asof: string) {
       join people p using (person_id) where p.person_type='external' and result='admitted' and verification='verified'
       and occurred_at <= $1::timestamptz)
     select count(distinct (person_id, d))::float / nullif(count(distinct person_id),0) r from v`, [`${asof}T23:59:59+05:30`]);
-  return r?.r ? Number(Number(r.r).toFixed(3)) : 1.357;
+  return r?.r ? Number(r.r) : 2775 / 2050;
 }
 
 export function runModel(base: Awaited<ReturnType<typeof baselines>>, A: Assumptions) {

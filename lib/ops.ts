@@ -7,7 +7,7 @@ const PRIORITY = ["high", "medium", "low"];
 
 async function log(entity: string, id: string, action: string, detail: any) {
   const a = await db();
-  await a.query(`insert into change_log (entity, entity_id, action, detail) values ($1,$2,$3,$4::jsonb)`,
+  await a.query(`insert into change_log (entity, entity_id, action, detail) values ($1,$2,$3,$4::text::jsonb)`,
     [entity, id, action, JSON.stringify(detail ?? {})]);
 }
 
@@ -114,7 +114,7 @@ export async function listDecisions() {
 export async function createDecision(b: any) {
   if (!["scale", "change", "stop", "keep"].includes(b.decision)) throw new Error("decision must be scale|change|stop|keep");
   const a = await db();
-  const [r] = await a.query(`insert into decisions (campaign_id, decision, rationale, evidence, source) values ($1,$2,$3,$4::jsonb,$5) returning id`,
+  const [r] = await a.query(`insert into decisions (campaign_id, decision, rationale, evidence, source) values ($1,$2,$3,$4::text::jsonb,$5) returning id`,
     [b.campaign_id || null, b.decision, b.rationale || null, JSON.stringify(b.evidence ?? null), b.source || "manual"]);
   const map: any = { scale: "scaling", stop: "stopped", change: "testing", keep: "active" };
   if (b.campaign_id && b.apply_status !== false) await updateCampaign(b.campaign_id, { status: map[b.decision] });

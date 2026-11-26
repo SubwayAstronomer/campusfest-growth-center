@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     const b = await body(req);
     const token = process.env.ADMIN_TOKEN;
     if (token ? b.token !== token : b.confirm !== "RESET") return fail(token ? "Admin token required" : "Send {confirm:'RESET'}", 403);
-    const a = await db(); const t0 = Date.now(); await seedAll(a);
+    const a = await db(); const t0 = Date.now(); await a.tx(async (t) => { await t.query("select pg_advisory_xact_lock(424242)"); await seedAll(t); });
     return ok({ ok: true, ms: Date.now() - t0 });
   } catch (e) { return fail(e, 500); }
 }
