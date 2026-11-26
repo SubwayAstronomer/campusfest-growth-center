@@ -1,7 +1,7 @@
 // Gemini function-calling loop over REST (no SDK dependency).
 import { TOOL_DECLARATIONS, runTool } from "./tools";
 
-const API = "https://generativelanguage.googleapis.com/v1beta";
+const API = process.env.GEMINI_API_BASE || "https://generativelanguage.googleapis.com/v1beta";
 const g = globalThis as any;
 
 export function systemPrompt(asof: string, page: string) {
